@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detector de Emociones</title>
+  <link rel="stylesheet" href="stilos.css">
+
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      background: #fafafa; 
+    }
+
+    h1 { 
+      margin-top: 20px; 
+    }
+
+    /* Oculta el video, se usa solo como fuente para el modelo */
+    video { 
+      display: none; 
+    }
+
+    /* Muestra solo el canvas (con el recuadro de detección) */
+    canvas { 
+      border: 2px solid #333; 
+      border-radius: 8px; 
+      margin-top: 10px; 
+    }
+
+    #status, #label { 
+      margin-top: 10px; 
+      font-size: 18px; 
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Detector de Emociones (TFJS)</h1>
+
+  <!-- Video oculto (fuente para el modelo) -->
+  <video id="video" width="480" height="360" autoplay muted playsinline></video>
+
+  <!-- Canvas visible (muestra el recuadro y la emoción) -->
+  <canvas id="canvas" width="480" height="360"></canvas>
+
+  <div id="status">Cargando modelos...</div>
+  <div id="label">Esperando cámara...</div>
+
+  <!-- Librerías TensorFlow.js y BlazeFace -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.20.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface"></script>
+
+  <!-- Script principal de detección -->
+  <script src="app.js"></script>
+</body>
+</html>
